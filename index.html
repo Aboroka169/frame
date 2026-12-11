@@ -74,7 +74,6 @@
   .meta span{white-space:nowrap}
   .meta span + span::before{content:"·";opacity:.35;margin:0 11px}
   .hint{margin:9px 0 0;color:#7C8898;font-size:13.5px;text-wrap:balance}
-  .hint.temp{color:#A9A08F;margin-top:12px}
   .hero p, .note p{text-wrap:balance}
 
   /* screens */
@@ -164,21 +163,18 @@
   </div>
 
   <div class="download">
-    <!-- The host returns the APK only on POST; a GET serves its own download page. -->
-    <form class="dl-form" method="post" action="https://temp.sh/gBocw/Frame-v1.1.apk">
-      <button class="btn" type="submit" id="download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
-        </svg>
-        حمّل Frame
-      </button>
-    </form>
+    <!-- Direct APK from the GitHub release asset (served as application/vnd.android.package-archive). -->
+    <a class="btn" id="download" href="https://github.com/Aboroka169/frame/releases/download/v1.1/Frame-v1.1.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+      </svg>
+      حمّل Frame
+    </a>
     <div class="meta">
       <span>ملف APK مباشر</span>
       <span>الحجم: <span id="apk-size">276 ميجا</span></span>
       <span>مش على Google Play</span>
     </div>
-    <p class="hint temp">رابط مؤقت — النسخة النهائية هتتنقل على مساحة دائمة.</p>
     <p class="hint">بعد التنزيل، افتح الملف ووافق على التثبيت من المصدر ده.</p>
   </div>
 
