@@ -59,11 +59,14 @@
 
   /* download */
   .download{padding:30px 0 0}
+  .dl-form{margin:0}
   .btn{
     display:inline-flex;align-items:center;gap:11px;
     background:var(--amber);color:#111820;
     text-decoration:none;font-weight:700;font-size:18px;
     padding:16px 30px;border-radius:15px;
+    border:0;font-family:inherit;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
     box-shadow:0 10px 30px -12px rgba(255,180,58,.55);
   }
   .btn svg{width:20px;height:20px;flex:none}
@@ -71,6 +74,7 @@
   .meta span{white-space:nowrap}
   .meta span + span::before{content:"·";opacity:.35;margin:0 11px}
   .hint{margin:9px 0 0;color:#7C8898;font-size:13.5px;text-wrap:balance}
+  .hint.temp{color:#A9A08F;margin-top:12px}
   .hero p, .note p{text-wrap:balance}
 
   /* screens */
@@ -115,7 +119,7 @@
     padding:14px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;
   }
   ol.releases .ver{color:var(--amber);font-size:14px;font-weight:650;direction:ltr}
-  ol.releases .date{color:#7C8898;font-size:13px;font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+  ol.releases .date{color:#7C8898;font-size:13px;font-variant-numeric:tabular-nums;text-align:left}
   ol.releases .what{grid-column:1 / -1;color:#B6C1CE;font-size:15px}
 
   .note{
@@ -160,18 +164,21 @@
   </div>
 
   <div class="download">
-    <!-- PLACEHOLDER: replace href with the real APK URL -->
-    <a class="btn" href="#download-placeholder" id="download">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
-      </svg>
-      حمّل Frame
-    </a>
+    <!-- The host returns the APK only on POST; a GET serves its own download page. -->
+    <form class="dl-form" method="post" action="https://temp.sh/gBocw/Frame-v1.1.apk">
+      <button class="btn" type="submit" id="download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+        </svg>
+        حمّل Frame
+      </button>
+    </form>
     <div class="meta">
       <span>ملف APK مباشر</span>
       <span>الحجم: <span id="apk-size">276 ميجا</span></span>
       <span>مش على Google Play</span>
     </div>
+    <p class="hint temp">رابط مؤقت — النسخة النهائية هتتنقل على مساحة دائمة.</p>
     <p class="hint">بعد التنزيل، افتح الملف ووافق على التثبيت من المصدر ده.</p>
   </div>
 
@@ -220,11 +227,11 @@
       <span class="what">سطر واحد عن اللي اتغير.</span>
     </li>
   -->
-  <section id="updates" hidden>
+  <section id="updates">
     <h2>التحديثات</h2>
     <ol class="releases">
       <li>
-        <span class="ver">الإصدار الأول · 1.1</span><span class="date"><!-- PLACEHOLDER: ship date -->—</span>
+        <span class="ver">الإصدار الأول · 1.1</span><span class="date">11 ديسمبر 2026</span>
         <span class="what">المحرر، الترجمة التلقائية على الجهاز، والتصدير 1080p.</span>
       </li>
     </ol>
