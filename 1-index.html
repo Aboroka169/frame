@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame — محرر فيديو أوفلاين لأندرويد</title>
+<meta name="description" content="Frame: محرر فيديو أوفلاين لأندرويد. خط زمني من اليمين للشمال، قص وتقسيم، نص وكابشن وموسيقى، ترجمة تلقائية على الجهاز، وتصدير 1080p. من غير إذن إنترنت.">
+<meta name="theme-color" content="#10161D">
+<meta property="og:title" content="Frame — محرر فيديو أوفلاين لأندرويد">
+<meta property="og:description" content="كل حاجة بتتعمل على تليفونك. مفيش إنترنت، ومفيش حاجة بتطلع من الجهاز.">
+<meta property="og:image" content="icon-1024.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --slate:#10161D;
+    --slate-2:#151D26;
+    --slate-3:#1B2531;
+    --line:rgba(255,255,255,.08);
+    --ink:#E9EEF4;
+    --muted:#93A0B0;
+    --amber:#FFB43A;
+    --amber-soft:rgba(255,180,58,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--slate);
+    color:var(--ink);
+    font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(760px 420px at 78% -12%, rgba(255,180,58,.10), rgba(255,180,58,0) 70%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* header */
+  header{padding:30px 0 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:44px;border-radius:12px;display:block}
+  .brand .name{font-size:19px;font-weight:650;letter-spacing:.14em;direction:ltr}
+  .brand .tag{color:var(--muted);font-size:14px;border-right:1px solid var(--line);padding-right:12px;margin-right:2px}
+
+  /* hero */
+  .hero{padding:46px 0 0}
+  h1{
+    margin:0;
+    font-size:clamp(27px,6.6vw,36px);
+    line-height:1.45;
+    font-weight:700;
+    letter-spacing:-.2px;
+  }
+  .hero p{margin:14px 0 0;color:var(--muted);font-size:16.5px;max-width:34em}
+
+  /* download */
+  .download{padding:30px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    background:var(--amber);color:#111820;
+    text-decoration:none;font-weight:700;font-size:18px;
+    padding:16px 30px;border-radius:15px;
+    box-shadow:0 10px 30px -12px rgba(255,180,58,.55);
+  }
+  .btn svg{width:20px;height:20px;flex:none}
+  .meta{margin-top:13px;color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .meta .dot{opacity:.35}
+  .hint{margin:9px 0 0;color:#7C8898;font-size:13.5px}
+
+  /* screens */
+  .screens{margin-top:46px}
+  .shots{
+    display:grid;grid-auto-flow:column;grid-auto-columns:76%;
+    gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:10px;margin:0 -22px;padding-inline:22px;
+    scrollbar-width:none;
+  }
+  .shots::-webkit-scrollbar{display:none}
+  figure{margin:0;scroll-snap-align:center}
+  figure img{
+    width:100%;display:block;border-radius:18px;
+    border:1px solid var(--line);
+    background:var(--slate-2);
+  }
+  figcaption{margin-top:9px;color:var(--muted);font-size:13.5px;text-align:center}
+
+  /* sections */
+  section{padding-top:52px}
+  h2{
+    margin:0 0 20px;font-size:15px;font-weight:600;
+    color:var(--amber);letter-spacing:.02em;
+  }
+  ul.features{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  ul.features li{
+    border-bottom:1px solid var(--line);
+    padding:15px 2.2em 15px 0;
+    position:relative;
+  }
+  ul.features li span.n{
+    position:absolute;right:0;top:17px;
+    color:var(--amber);font-size:13px;font-weight:600;
+    font-variant-numeric:tabular-nums;opacity:.85;
+  }
+
+  /* updates: hidden until there is a release to show */
+  ol.releases{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  ol.releases li{
+    border-bottom:1px solid var(--line);
+    padding:14px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;
+  }
+  ol.releases .ver{color:var(--amber);font-size:14px;font-weight:650;direction:ltr}
+  ol.releases .date{color:#7C8898;font-size:13px;font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+  ol.releases .what{grid-column:1 / -1;color:#B6C1CE;font-size:15px}
+
+  .note{
+    background:var(--slate-2);
+    border:1px solid var(--line);
+    border-right:2px solid var(--amber);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .note h3{margin:0 0 8px;font-size:17.5px;font-weight:650}
+  .note p{margin:0;color:#B6C1CE;font-size:15.5px}
+
+  footer{
+    margin-top:56px;padding:26px 0 44px;
+    border-top:1px solid var(--line);
+    color:#7C8898;font-size:13.5px;line-height:1.9;
+  }
+  footer p{margin:0 0 6px}
+  footer .mark{color:#A9B5C3;letter-spacing:.1em;font-weight:600;direction:ltr;display:inline-block}
+
+  @media (min-width:680px){
+    .shots{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
+    .shots .shots-fade{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="icon-192.png" alt="Frame">
+      <span class="name">FRAME</span>
+      <span class="tag">محرر فيديو أوفلاين</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>محرر فيديو أوفلاين، كله على تليفونك.</h1>
+    <p>تقص وتقسّم، تحط نص وكابشن ومسار موسيقى، وتصدّر 1080p على الاستوديو. والتطبيق من غير إذن إنترنت خالص.</p>
+  </div>
+
+  <div class="download">
+    <!-- PLACEHOLDER: replace href with the real APK URL -->
+    <a class="btn" href="#download-placeholder" id="download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+      </svg>
+      حمّل Frame
+    </a>
+    <div class="meta">
+      <span>ملف APK مباشر</span>
+      <span class="dot">·</span>
+      <!-- PLACEHOLDER: download size -->
+      <span>الحجم: <span id="apk-size">—</span></span>
+      <span class="dot">·</span>
+      <span>مش على Google Play</span>
+    </div>
+    <p class="hint">بعد التنزيل، افتح الملف ووافق على التثبيت من المصدر ده.</p>
+  </div>
+
+  <div class="screens">
+    <div class="shots">
+      <figure>
+        <img src="screen-1.jpg" alt="شاشة المحرر في Frame: خط زمني من اليمين للشمال" loading="lazy">
+        <figcaption>المحرر — خط زمني من اليمين للشمال</figcaption>
+      </figure>
+      <figure>
+        <img src="screen-2.jpg" alt="شاشة الترجمة التلقائية في Frame" loading="lazy">
+        <figcaption>الترجمة التلقائية بتشتغل على الجهاز</figcaption>
+      </figure>
+      <figure>
+        <img src="screen-3.jpg" alt="شاشة المشاريع والتصدير في Frame" loading="lazy">
+        <figcaption>المشاريع، والتصدير بـ 1080p</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <h2>إيه اللي جواه</h2>
+    <ul class="features">
+      <li><span class="n">01</span><span>استيراد مقاطع وصور من التليفون.</span></li>
+      <li><span class="n">02</span><span>خط زمني من اليمين للشمال — الثانية صفر على اليمين، والمونتاج بيمشي شمال.</span></li>
+      <li><span class="n">03</span><span>قص وتقسيم على المسار.</span></li>
+      <li><span class="n">04</span><span>نص وكابشن على الفيديو، ومسار موسيقى.</span></li>
+      <li><span class="n">05</span><span>تصدير 1080p H.264 على الاستوديو، ومعاه ملف <span dir="ltr">.srt</span>.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="note">
+      <h3>الترجمة بتتولد على التليفون نفسه</h3>
+      <p>الكلام بيتحوّل لنص على الجهاز، من غير سحابة ومن غير اشتراك. الصوت والفيديو مش بيطلعوا من تليفونك، لأن التطبيق مش طالب إذن الإنترنت أصلاً.</p>
+    </div>
+  </section>
+
+  <!--
+    Updates area - hidden until there is a release to post.
+    To publish a version: add one <li> per release, newest first, then remove the
+    `hidden` attribute from the section. Do not add versions that were not shipped.
+
+    <li>
+      <span class="ver">v1.1</span><span class="date">2026-12-20</span>
+      <span class="what">سطر واحد عن اللي اتغير.</span>
+    </li>
+  -->
+  <section id="updates" hidden>
+    <h2>التحديثات</h2>
+    <ol class="releases"></ol>
+  </section>
+
+  <footer>
+    <p><span class="mark">FRAME</span> — النسخة الأولى.</p>
+    <p>النسخة دي فيها المحرر والترجمة والتصدير. الفلاتر والمؤثرات في المرحلة الجاية.</p>
+    <p>التنزيل ملف APK مباشر من هنا؛ التطبيق مش على Google Play.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
