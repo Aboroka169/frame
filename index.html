@@ -67,9 +67,11 @@
     box-shadow:0 10px 30px -12px rgba(255,180,58,.55);
   }
   .btn svg{width:20px;height:20px;flex:none}
-  .meta{margin-top:13px;color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
-  .meta .dot{opacity:.35}
-  .hint{margin:9px 0 0;color:#7C8898;font-size:13.5px}
+  .meta{margin-top:13px;color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;gap:4px 0}
+  .meta span{white-space:nowrap}
+  .meta span + span::before{content:"·";opacity:.35;margin:0 11px}
+  .hint{margin:9px 0 0;color:#7C8898;font-size:13.5px;text-wrap:balance}
+  .hero p, .note p{text-wrap:balance}
 
   /* screens */
   .screens{margin-top:46px}
@@ -167,9 +169,7 @@
     </a>
     <div class="meta">
       <span>ملف APK مباشر</span>
-      <span class="dot">·</span>
       <span>الحجم: <span id="apk-size">276 ميجا</span></span>
-      <span class="dot">·</span>
       <span>مش على Google Play</span>
     </div>
     <p class="hint">بعد التنزيل، افتح الملف ووافق على التثبيت من المصدر ده.</p>
